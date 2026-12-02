@@ -7,7 +7,7 @@
 ## 資料、引用與授權
 
 - Data availability 聲明：[`DATA_AVAILABILITY.md`](DATA_AVAILABILITY.md)
-- 引用：[`CITATION.cff`](CITATION.cff)；Zenodo concept DOI [10.5281/zenodo.18353346](https://doi.org/10.5281/zenodo.18353346)（永遠指向最新版本）
+- 引用：[`CITATION.cff`](CITATION.cff)；已存檔於 Zenodo
 - 授權：程式 MIT、作者資料 CC BY 4.0（見 [`LICENSE`](LICENSE)）；`data/gridded/` 內的第三方格點資料沿用原提供者的使用條款
 - English：[`README.md`](README.md)
 

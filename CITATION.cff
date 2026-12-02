@@ -4,11 +4,10 @@ title: "Analysis code and data: Pacific Meridional Mode and seagrass aboveground
 authors:
   - family-names: Hsu
     given-names: "Liang Yu"
-version: 2.0.2
-date-released: 2026-12-02
+version: 1.0.0
+date-released: 2026-12-03
 license: MIT
 repository-code: "https://github.com/cocodododum/Seagrass-dynamics-in-southern-Taiwan"
-doi: "10.5281/zenodo.18353346"
 keywords:
   - seagrass
   - Pacific Meridional Mode

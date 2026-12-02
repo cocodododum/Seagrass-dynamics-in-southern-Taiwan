@@ -7,7 +7,7 @@ Not included: Table 1 and Figs. 1 and 9.
 ## Data, citation and licence
 
 - Data availability statement: [`DATA_AVAILABILITY.md`](DATA_AVAILABILITY.md)
-- Citation: [`CITATION.cff`](CITATION.cff); Zenodo concept DOI [10.5281/zenodo.18353346](https://doi.org/10.5281/zenodo.18353346) (always resolves to the latest version)
+- Citation: [`CITATION.cff`](CITATION.cff); archived on Zenodo
 - Licence: code MIT, authors' data CC BY 4.0 (see [`LICENSE`](LICENSE)). Third-party gridded products in `data/gridded/` keep the terms of their original providers
 - Chinese version of this README: [`README.zh-TW.md`](README.zh-TW.md)
 
