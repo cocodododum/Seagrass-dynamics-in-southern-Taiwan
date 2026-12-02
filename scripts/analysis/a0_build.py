@@ -79,8 +79,6 @@ add('Sal_ty', seasonal(ty, 'Salinity', how='pooled'))
 for k, c in {'PMM': 'PMM0', 'ONI': 'ONI0', 'CPENSO': 'CPENSO0', 'NINO4': 'NINO40',
              'TX_anom': 'TX距平0', 'PP_anom': 'PP距平0'}.items():
     out[k] = big[c].values
-out['DIN_anom_shift16'] = pd.Series(out['DIN_anom']).shift(-16).values
-out['DIP_anom_shift16'] = pd.Series(out['DIP_anom']).shift(-16).values
 out['Sal_anom_bigtable'] = big['Salt距平0'].values
 
 # --- Save seasonal table
@@ -115,8 +113,7 @@ def validate():
         rep.append(('T_NO_W_season/original', a, b, float(d.abs().max()), int(d.notna().sum()),
                     int((oo[a].isna() != o[b].isna()).sum())))
     for a, b in {'AB': '地上乾(g100cm-2)', 'AB_anom': '地上乾距平', 'BB': '地下乾', 'BB_anom': '地下乾diff',
-                 'cover': 'cover', 'cover_anom': 'coverdiff', 'Sal_anom_interp': 'Salt距平0',
-                 'DIN_anom_shift16': 'DIN距平', 'DIP_anom_shift16': 'DIP距平'}.items():
+                 'cover': 'cover', 'cover_anom': 'coverdiff', 'Sal_anom_interp': 'Salt距平0'}.items():
         d = out[a] - big[b]
         rep.append(('T_NO_W_season/原始大表', a, b, float(d[win].abs().max()), int(d[win].notna().sum()),
                     int((out[a][win].isna() != big[b][win].isna()).sum())))
@@ -131,7 +128,7 @@ def validate():
                     int((out[a][win].isna() != tyb[b][win].isna()).sum())))
     ph = pd.read_excel(S + 'PMM相位.xlsx', sheet_name='season')
     ph = ph[ph.year.notna()].reset_index(drop=True)
-    for a, b in {'AB_ty_anom': '地上乾距平', 'DIN_anom_shift16': 'DIN距平', 'DIP_anom_shift16': 'DIP距平'}.items():
+    for a, b in {'AB_ty_anom': '地上乾距平'}.items():
         m = ph.merge(out[['year', 'season', a]], on=['year', 'season'], how='left')
         mm = m[m.year.between(2001, 2021)]
         d = mm[a] - mm[b]

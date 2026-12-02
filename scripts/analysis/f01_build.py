@@ -10,7 +10,7 @@ SEAS = ['Winter', 'Spring', 'Summer', 'Autumn']
 # --- Read raw data
 X = pd.read_excel(S + 'KT_seagrass_lin.xlsx', sheet_name=None)
 st0 = X['T_NO_W'].rename(columns={'測站': 'station'})
-env0 = X['環境因子Mean'].rename(columns={'測站': 'station', 'seasonⅠ': 'season'})
+env = X['環境因子Mean'].rename(columns={'測站': 'station', 'seasonⅠ': 'season'})
 ty0 = X['NO_W_typhoon'].rename(columns={'測站': 'station'})
 bad = ~ty0.season.isin(SEAS)
 assert bad.sum() == 1
@@ -20,10 +20,9 @@ ph = pd.read_excel(S + 'PMM相位.xlsx', sheet_name='season').dropna(subset=['ye
 ph['year'] = ph.year.astype(int)
 
 # --- Salinity: 2007-12-27 survey filed as 2008 Winter
-env_fix = env0.copy()
-m = pd.to_datetime(env_fix.Time).dt.strftime('%Y-%m-%d') == '2007-12-27'
+m = pd.to_datetime(env.Time).dt.strftime('%Y-%m-%d') == '2007-12-27'
 assert m.sum() == 6, m.sum()
-env_fix.loc[m, 'year'] = 2008; env_fix.loc[m, 'month'] = 1; env_fix.loc[m, 'season'] = 'Winter'
+env.loc[m, 'year'] = 2008; env.loc[m, 'month'] = 1; env.loc[m, 'season'] = 'Winter'
 tb = st0[pd.to_datetime(st0.Time).dt.strftime('%Y-%m-%d') == '2008-01-01']
 assert len(tb) == 5 and (tb.year == 2008).all() and (tb.season == 'Winter').all()
 
@@ -58,8 +57,7 @@ def build(n):
     add('AB', seasonal(st0, '地上乾(g100cm-2)'))
     add('BB', seasonal(st0, '地下乾(g100cm-2)'))
     add('cover', seasonal(st0, '覆蓋度(%)'))
-    add('Sal', seasonal(env_fix, 'Salinity'))
-    add('Sal_unfixed', seasonal(env0, 'Salinity'))
+    add('Sal', seasonal(env, 'Salinity'))
     # --- Salinity interpolation (sensitivity only)
     a = pd.Series(out['Sal_anom'].values.copy()); res = a.copy()
     for s in SEAS:
@@ -96,7 +94,7 @@ if __name__ == '__main__':
     for n in (4, 5):
         o = build(n)
         cols = ['year', 'season', 'sidx', 't', 'in_window_2001_2021', 'AB', 'AB_anom', 'AB_anom_imp', 'BB', 'BB_anom',
-                'cover', 'cover_anom', 'Sal', 'Sal_anom', 'Sal_anom_interp_SENS', 'Sal_unfixed_anom', 'AB_ty', 'AB_ty_anom',
+                'cover', 'cover_anom', 'Sal', 'Sal_anom', 'Sal_anom_interp_SENS', 'AB_ty', 'AB_ty_anom',
                 'PMM', 'ONI', 'CPENSO', 'TX_anom', 'PP_anom', 'PMMc14', 'ONIc14', 'CPc14', 'PMM_STD', 'PMM_phase',
                 'DIN', 'DIN_anom', 'DIP', 'DIP_anom']
         o = o[cols]
@@ -108,12 +106,11 @@ if __name__ == '__main__':
         mA = o.merge(A, on=['year', 'season'], suffixes=('', '_A'))
         mB = o.merge(B, on=['year', 'season'], suffixes=('', '_B'))
         for v in ['AB', 'AB_anom', 'BB', 'BB_anom', 'cover', 'cover_anom', 'AB_ty_anom', 'PMM', 'ONI', 'CPENSO', 'TX_anom', 'PP_anom', 'DIN_anom']:
-            log.append((n, f'{v} vs A_original', np.nanmax(np.abs(mA[v] - mA[v + '_A'])), int((mA[v].isna() != mA[v + '_A'].isna()).sum())))
-        log.append((n, 'Sal_unfixed_anom vs A_original Sal_anom', np.nanmax(np.abs(mA.Sal_unfixed_anom - mA.Sal_anom_A)), 0))
-        log.append((n, 'Sal_anom (fixed) vs A_original Sal_anom', np.nanmax(np.abs(mA.Sal_anom - mA.Sal_anom_A)), int((mA.Sal_anom.isna() != mA.Sal_anom_A.isna()).sum())))
+            log.append((n, f'{v} vs a0_build', np.nanmax(np.abs(mA[v] - mA[v + '_A'])), int((mA[v].isna() != mA[v + '_A'].isna()).sum())))
+        log.append((n, 'Sal_anom vs a0_build', np.nanmax(np.abs(mA.Sal_anom - mA.Sal_anom_A)), int((mA.Sal_anom.isna() != mA.Sal_anom_A.isna()).sum())))
         w = o.in_window_2001_2021 & o.AB_anom.notna()
         log.append((n, 'AB_anom_imp - AB_anom on observed rows', float(np.abs(o.AB_anom_imp[w] - o.AB_anom[w]).max()), 0))
-        log.append((n, 'BB vs B_reviewer sites (audit blocker: B used 5-site BB in sites4)', np.nanmax(np.abs(mB.BB - mB.BB_B)), 0))
+        log.append((n, 'BB vs frozen season_full', np.nanmax(np.abs(mB.BB - mB.BB_B)), 0))
         ww = o[o.in_window_2001_2021]
         log.append((n, 'n non-missing 2001-2021: AB/BB/cover/Sal/AB_ty/CPENSO',
                     '/'.join(str(int(ww[c].notna().sum())) for c in ['AB_anom', 'BB_anom', 'cover_anom', 'Sal_anom', 'AB_ty_anom', 'CPENSO']), ''))

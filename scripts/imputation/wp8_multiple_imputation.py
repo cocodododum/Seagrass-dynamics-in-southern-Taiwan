@@ -126,10 +126,11 @@ def pooled(imps, label, ukey='u', res=None):
 
 # --- Compare single, complete-case and multiple imputation
 paper = w.AB_anom_imp.values.astype(float)
-fixed = paper.copy(); fixed[w.lab.values == '2006 Spring'] = pd.read_excel(TNOW, sheet_name='插補')['地上乾距平'].values[w.lab.values == '2006 Spring']
+i06 = np.where(w.lab.values == '2006 Spring')[0][0]
+fixed = paper.copy(); fixed[i06] = pd.read_excel(TNOW, sheet_name='插補')['地上乾距平'].values[i06]
 rows = []
-rows += single(paper, 'Single Kalman imputation as used in paper (2006 Spring = 0.479)')
-rows += single(fixed, 'Single Kalman imputation, 2006 Spring corrected to Kalman value (-0.108)')
+rows += single(paper, f'Single Kalman imputation, series used in the analyses (2006 Spring = {paper[i06]:.3f})')
+rows += single(fixed, f'Single Kalman imputation, 2006 Spring replaced by the workbook Kalman value ({fixed[i06]:.3f})')
 rows += single(y, 'Complete case (AB_anom)')
 rows += single(y, 'Post-2006 only (2006 Summer-2021 Autumn, no gaps)', start_lab='2006 Summer')
 rows += pooled(imps_A, f'MI-A (M={M}; theta fixed at MLE)')
@@ -154,8 +155,7 @@ ax.plot(yrs, y, '-o', ms=2.5, lw=1, color='#3b3b3b', label='Observed AB anomaly 
 ax.fill_between(yrs[miss], sig[miss] - 1.96 * np.sqrt(sig_var[miss] + fit['h']),
                 sig[miss] + 1.96 * np.sqrt(sig_var[miss] + fit['h']), color='#5470c6', alpha=.15, label='95% predictive band (LLT model)')
 ax.plot(yrs[miss], sig[miss], 's', ms=4, color='#5470c6', label='Kalman smoothed imputation', zorder=4)
-i06 = np.where(w.lab.values == '2006 Spring')[0][0]
-ax.plot(yrs[i06], paper[i06], 'x', ms=8, mew=2, color='#c23531', label='Value used in paper for 2006 Spring (0.479)', zorder=5)
+ax.plot(yrs[i06], paper[i06], 'x', ms=8, mew=2, color='#c23531', label=f'Value used in the analyses for 2006 Spring ({paper[i06]:.3f})', zorder=5)
 ax.axhline(0, color='grey', lw=.5)
 ax.set_xlim(2001, 2010.5); ax.set_ylabel('AB anomaly (g DW 100 cm$^{-2}$)')
 ax.set_title('Imputed seasons: point imputation vs. multiple-imputation draws (MI-B, M = 50)', fontsize=10)

@@ -32,7 +32,7 @@ for n in (4, 5):
         g = L[(L.sites == n) & (L.spec == spec) & (L.control == ctrl)]
         for med in ['Temp', 'Sal']:
             for i in range(1, 6):
-                row = dict(specification='unconditioned (R1 specification)' if spec == 'none' else f'AR + {ctrl} control',
+                row = dict(specification='unconditioned' if spec == 'none' else f'AR + {ctrl} control',
                            mediator=med, PMM=f'PMM-{i}')
                 for j in range(1, 6):
                     s = g[(g.mediator == med) & (g.i == i) & (g.j == j)]

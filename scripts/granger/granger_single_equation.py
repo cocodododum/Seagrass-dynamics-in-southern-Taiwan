@@ -85,9 +85,9 @@ def main():
     steps, candidates, terminal, comparisons = [], [], [], []
     for direction, (response, predictor) in DIRECTIONS.items():
         data = lagged_data(source, response, predictor)
-        original_window = data.iloc[3:-3].dropna(subset=["y", "y1", "y2", "y3", "x1", "x2", "x3"])
-        common_window = data.iloc[4:-4].dropna()
-        assert len(original_window) == 78 and len(common_window) == 76
+        original_window = data.iloc[3:].dropna(subset=["y", "y1", "y2", "y3", "x1", "x2", "x3", "z1", "z2", "z3"])
+        common_window = data.iloc[4:].dropna()
+        assert len(original_window) == 81 and len(common_window) == 80
         steps.append(stepwise(original_window, direction))
         for controls in ("none", "ONI"):
             terminal.append(dict(direction=direction, controls=controls, sample="original_window",

@@ -1,6 +1,6 @@
-# Hengchun seagrass – PMM: code for the R2 revision
+# Hengchun seagrass – PMM: analysis code and data
 
-Statistics and figures for the second revision of *"Seagrass dynamics in southern Taiwan are linked to large-scale climatic fluctuations across the Pacific basin"* (Ecological Informatics, ECOINF-D-26-01737).
+Statistics and figures for *"Seagrass dynamics in southern Taiwan are linked to large-scale climatic fluctuations across the Pacific basin"* (Ecological Informatics, ECOINF-D-26-01737).
 
 Not included: Table 1 and Figs. 1 and 9.
 
@@ -25,7 +25,7 @@ All paths are relative to this folder (`scripts/paths.py`). Running the scripts 
 | Folder | Content |
 |---|---|
 | `data/raw/` | Authors' station and composite workbooks (`KT_seagrass_lin.xlsx`, `T_NO_W_season.xlsx`, `T_NO_W_year.xlsx`, `PMM相位.xlsx`, `seagrass_all_data_github.xlsx`) |
-| `data/frozen/` | Fixed inputs: R2 seasonal tables with the Kalman-imputed AB anomaly (`season_full_{4,5}site_1997_2024.csv`); the Granger input series (`granger/`); station nutrient and salinity records and R1 reference tables for the nutrient analysis (`nutrients/`) |
+| `data/frozen/` | Fixed inputs: seasonal tables with the Kalman-imputed AB anomaly (`season_full_{4,5}site_1997_2024.csv`); Granger input series (`granger/`); nutrient and salinity records, PMM phase table and season grid for the nutrient analysis (`nutrients/`) |
 | `data/gridded/` | Annual fields for Figs. 5 and 7: NOAA OISST v2.1 SST (1°), NOAA interpolated OLR, TCCIP 0.01° temperature and rainfall, ERA5-Land surface net solar radiation. The npz files were preprocessed from the original datasets; the preprocessing scripts are not included |
 | `scripts/analysis/` | Data building and statistics |
 | `scripts/imputation/` | Missing data and imputation (run with `SITES=4` or `SITES=5`) |
@@ -59,15 +59,15 @@ All paths are relative to this folder (`scripts/paths.py`). Running the scripts 
 | Table S15a | `analysis/f05_pathways.py` | `results/step5_stationarity.csv` |
 | Table S15b | `granger/granger_var_stationarity.py` | `results/granger/stationarity_S15b.csv` |
 | Table S19 | `analysis/f05_pathways.py` | `results/step5_pathways9*.csv` |
-| Table S23 | `nutrients/nutrients_r1_timing.py` | `results/nutrients/TableS23_{4,5}site_R1_layout.csv` |
+| Table S23 | `nutrients/nutrients_r1_timing.py` | `results/nutrients/TableS23_{4,5}site_layout.csv` |
 | Fig. 2 | `figures/Fig2_flowchart.html` (open in a browser) | — |
 | Fig. 3, S3 | `analysis/a2_figures.py` | `figures/Fig3_{4,5}site.png` |
 | Fig. 4, S4 | `analysis/a2_figures.py` | `figures/Fig4_{4,5}site.png` |
 | Fig. 5 | `figures/fig5ad.py`, `figures/fig5e.py`, `figures/fig5_compose.py`; p values: `analysis/f07_fig5e_stats.py` | `figures/Fig5.png`, `results/step7_fig5e_annual.csv` |
 | Fig. 6 | `figures/fig6_fig8_box_scatter.py` | `figures/Fig6_4meadows_scatter_stations.png` |
 | Fig. 7 | `figures/fig7.py` | `figures/Fig7_p0.05.png` |
-| Fig. 8 | `nutrients/nutrients_r1_timing.py` (data, ANOVA), `figures/fig6_fig8_box_scatter.py` (figure) | `figures/Fig8_4meadows_scatter_stations.png`, `results/nutrients/Fig8_ANOVA_R1_vs_4site.csv` |
-| Fig. S1 | `nutrients/nutrients_r1_timing.py` | `figures/FigS1_4site_R1_timing.png` |
+| Fig. 8 | `nutrients/nutrients_r1_timing.py` (data, ANOVA), `figures/fig6_fig8_box_scatter.py` (figure) | `figures/Fig8_4meadows_scatter_stations.png`, `results/nutrients/Fig8_ANOVA.csv` |
+| Fig. S1 | `nutrients/nutrients_r1_timing.py` | `figures/FigS1_4site.png` |
 | Fig. S2 | `figures/figS2_imputation.py` | `figures/FigS2_imputation.png` |
 | Fig. S5 | `figures/fig5e.py` | `figures/FigS5_5site.png` |
 | Fig. S6 | `analysis/f06_phase.py` | `figures/Fig6_5site.png` |
@@ -75,7 +75,6 @@ All paths are relative to this folder (`scripts/paths.py`). Running the scripts 
 ## Notes
 
 - `fig6_fig8_box_scatter.py` uses the Fig. 8 plot data written by `nutrients_r1_timing.py`, so the nutrient step runs before the figures.
-- Phase statistics for Fig. 6 (Hedges' g, block permutation) are in `analysis/f06_phase.py` (Table S13).
-- `figures/Fig5e_{4,5}site.png` from `a2_figures.py` are reproductions of the R1 panel; the R2 panel is `Fig5e_panel_4site.png`.
+- `figures/Fig5e_panel_4site.png` is the Fig. 5e panel; `a2_figures.py` also writes quick-look `Fig5e_{4,5}site.png`.
 - Map coastlines in Figs. 5 and 7 can differ slightly between cartopy versions; the plotted values do not.
 - Inference conventions (effective sample size, phase randomisation, multiple-testing families) are in `scripts/analysis/f_lib.py`.

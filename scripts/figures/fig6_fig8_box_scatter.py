@@ -75,7 +75,7 @@ fig, axs = plt.subplots(2, 1, figsize=(7.3, 9.0), layout='constrained')
 for ax, nut, tag in zip(axs, ['DIN', 'DIP'], ['(a)', '(b)']):
     c = nut + ' (μM)'; ss = station_season(raw, c, 'month').rename('v').reset_index(); clim = clim_of(raw, c, 'month')
     ss['anom'] = ss.v - ss.season.map(clim)
-    g = f[f.nutrient == nut].merge(ss, left_on=['nutrient_actual_year', 'season'], right_on=['year', 'season'], how='left')
+    g = f[f.nutrient == nut].merge(ss, left_on=['assigned_year', 'season'], right_on=['year', 'season'], how='left')
     cm = f[f.nutrient == nut].copy()
     comp_chk = g.groupby(['assigned_year', 'season', 'phase']).agg(v=('value', 'first'), m=('anom', 'mean')).reset_index()
     print(nut, 'composite vs mean of meadow anomalies, max|diff|:', (comp_chk.v - comp_chk.m).abs().max().round(3), ' station pts:', g.anom.notna().sum(), 'composite pts:', len(cm))
