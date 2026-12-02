@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite both the article and this repository."
+title: "Analysis code and data: Pacific Meridional Mode and seagrass aboveground biomass in southern Taiwan"
+authors:
+  - family-names: Hsu
+    given-names: "Liang Yu"
+version: 2.0.2
+date-released: 2026-12-02
+license: MIT
+repository-code: "https://github.com/cocodododum/Seagrass-dynamics-in-southern-Taiwan"
+doi: "10.5281/zenodo.18353346"
+keywords:
+  - seagrass
+  - Pacific Meridional Mode
+  - Granger causality
+  - pathway analysis
+  - lead-lag correlation
+preferred-citation:
+  type: article
+  title: "Seagrass dynamics in southern Taiwan are linked to large-scale climatic fluctuations across the Pacific basin"
+  authors:
+    - family-names: Hsu
+      given-names: "Liang Yu"
+  journal: "Ecological Informatics"
+  year: 2026
